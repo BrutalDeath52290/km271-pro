@@ -1,0 +1,35 @@
+   [OK] L("temp","20.5").q==Q::Temp&&L("temp","20.5").v==20.5f
+   [OK] L("temp","20.3").v==20.5f
+   [OK] L("temp",x).q==Q::Rien
+   [OK] L("temp",x).q==Q::Rien
+   [OK] L("temp",x).q==Q::Rien
+   [OK] L("temp",x).q==Q::Rien
+   [OK] L("temp",x).q==Q::Rien
+   [OK] L("temp",x).q==Q::Rien
+   [OK] L("temp",x).q==Q::Rien
+   [OK] L("temp",x).q==Q::Rien
+   [OK] L("temp",x).q==Q::Rien
+   [OK] L("temp",x).q==Q::Rien
+   [OK] L("temp",x).q==Q::Rien
+   [OK] L("eau_temp","55").q==Q::EauTemp
+   [OK] L("eau_temp",x).q==Q::Rien
+   [OK] L("eau_temp",x).q==Q::Rien
+   [OK] L("eau_temp",x).q==Q::Rien
+   [OK] L("mode","off").v==km::NIGHT&&L("mode","heat").v==km::DAY&&L("mode","auto").v==km::AUTO
+   [OK] L("mode","cool").q==Q::Rien
+   [OK] L("usine","1").q==Q::Rien
+   [OK] !mal
+RESULTAT : 21 reussies, 0 echec(s)
+homeassistant/climate/km271_ABCDEF/chauffage/config 882 octets
+homeassistant/climate/km271_ABCDEF/eau_chaude/config 812 octets
+homeassistant/sensor/km271_ABCDEF/piece/config 435 octets
+homeassistant/sensor/km271_ABCDEF/eau/config 434 octets
+homeassistant/sensor/km271_ABCDEF/chaudiere/config 458 octets
+homeassistant/sensor/km271_ABCDEF/exterieur/config 451 octets
+homeassistant/sensor/km271_ABCDEF/tension/config 449 octets
+homeassistant/sensor/km271_ABCDEF/pile/config 438 octets
+homeassistant/binary_sensor/km271_ABCDEF/bruleur/config 381 octets
+homeassistant/binary_sensor/km271_ABCDEF/defaut/config 380 octets
+homeassistant/binary_sensor/km271_ABCDEF/murale/config 396 octets
+etat {'piece': 19.8, 'consigne': 20.0, 'depart': 21.0, 'eau': 54.0, 'eau_consigne': 55.0, 'chaudiere': 62.0, 'exterieur': -7.0, 'tension': 4.6, 'pile': 97.0, 'mode': 'heat', 'eau_mode': 'auto', 'action': 'heating', 'bruleur': 'ON', 'defaut': 'OFF', 'murale': 'OFF'}
+Annonces Home Assistant : JSON valide, identifiants uniques, champs presents

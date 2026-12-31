@@ -1,0 +1,11 @@
+Alimentation : creux du 5 V du XIAO pendant une emission Wi-Fi
+  Ri 0.5 ohm : repos 4.63 V, creux 4.36 V, marge avant 3,5 V : +0.86 V
+  Ri 1 ohm : repos 4.59 V, creux 4.16 V, marge avant 3,5 V : +0.66 V
+  Ri 2 ohm : repos 4.50 V, creux 3.76 V, marge avant 3,5 V : +0.26 V
+  Ri 3 ohm : repos 4.41 V, creux 3.36 V, marge avant 3,5 V : -0.14 V
+  Ri 4 ohm : repos 4.32 V, creux 2.96 V, marge avant 3,5 V : -0.54 V
+Ligne serie 2400 bauds (bit = 417 us), cable de sortie chargee a 1 nF
+   {'rxmax': 3.3, 'rxmin': 1.27e-09, 'txmax': 4.49, 'txmin': 8.39e-10, 'rxrise': 0.000837, 'txrise': 2.01e-07, 'ip6': -9.2e-08}
+Consequence d un court-circuit de la sortie P6 vers la masse ou le 5 V : courant max = 4.6/(220+25) = 19 mA (limite absolue de la puce : 50 mA)
+Aucun retour de l USB vers la chaudiere (USB 5,25 V, regulation eteinte)
+   {'iback_ua': 4.000004, 'stack': 0.0} microamperes

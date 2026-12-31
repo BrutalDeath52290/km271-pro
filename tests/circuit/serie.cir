@@ -1,0 +1,39 @@
+* serie
+* tampon LV1T34 : seuil ~1.4 V, R sortie 25 ohm
+.subckt LV in out vcc
+Cin in 0 4p
+Rin in 0 100meg
+B1 x 0 V=V(vcc)*(0.5+0.5*tanh((V(in)-1.4)*8))
+Ro x o1 25
+Co o1 0 8p
+Rz o1 out 1m
+.ends
+V5 v5 0 4.6
+V3 v3 0 3.3
+* chaudiere -> ESP : collecteur ouvert (pire cas) + rappel R2 10k
+Vg g 0 PULSE(0 5 100u 1u 1u 416u 833u)
+S1 p5 0 g 0 SW
+.model SW SW(VT=2.5 RON=100 ROFF=100meg)
+R2 v5 p5 10k
+Cp5 p5 0 1n
+X4 p5 rb v3 LV
+R3 rb esprx 220
+Crx esprx 0 10p
+* ESP -> chaudiere
+Vt t 0 PULSE(0 3.3 100u 10n 10n 416u 833u)
+X5 t tb v5 LV
+R1 tb p6 220
+Cp6 p6 0 1n
+Rp6 p6 0 10k
+.tran 0.2u 1.6m
+.control
+run
+meas tran rxmax max v(esprx)
+meas tran rxmin min v(esprx) from=110u to=500u
+meas tran txmax max v(p6)
+meas tran txmin min v(p6) from=550u to=900u
+meas tran rxrise trig v(g) val=2.5 fall=1 targ v(esprx) val=1.65 rise=2
+meas tran txrise trig v(t) val=1.65 rise=1 targ v(p6) val=2.5 rise=1
+meas tran ip6 max i(v5)
+.endc
+.end

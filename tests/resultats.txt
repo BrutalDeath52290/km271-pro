@@ -1,0 +1,60 @@
+1. Demarrage et lecture (sans BFU)
+   [OK] z.link
+   [OK] z.haveConfig&&z.haveRemote
+   [OK] z.daySet==21&&z.nightSet==17
+   [OK] z.mode==DAY
+   [OK] z.water==54&&z.waterSet==55
+   [OK] z.outside==2
+   [OK] z.burner
+   [OK] !z.remote
+   [OK] !z.haveRoom
+   [OK] s.bo.writes.empty()
+2. Reglages depuis Maison
+   [OK] s.k.setDay(19.5)==Write::Queued
+   [OK] s.bo.day==39
+   [OK] z.daySet==19.5f
+   [OK] s.bo.night==34&&s.bo.mode==1
+   [OK] s.k.setMode(AUTO)==Write::Queued
+   [OK] s.k.setWaterMode(DAY)==Write::Queued
+   [OK] s.k.setWater(52)==Write::Queued
+   [OK] s.bo.mode==2&&s.bo.ww==1&&s.bo.wset==52
+3. Curseur glisse vite : un seul ordre envoye
+   [OK] s.bo.day==44
+   [OK] s.bo.writes.size()-w<=2
+4. Valeurs dangereuses refusees
+   [OK] s.k.setDay(45)==Write::Range
+   [OK] s.k.setDay(NAN)==Write::Range
+   [OK] s.k.setNight(2)==Write::Range
+   [OK] s.k.setWater(75)==Write::Range
+   [OK] s.k.setWater(35)==Write::Range
+5. Temperature exterieure negative et defaut chaudiere
+   [OK] z.outside==-9
+   [OK] z.errors==1
+6. Chaudiere coupee puis rallumee
+   [OK] !z.link
+   [OK] !s.k.pending()
+   [OK] s.k.setDay(20)==Write::NoLink
+   [OK] z.link
+   [OK] s.bo.day==44
+   [OK] z.daySet==22
+7. Commande BFU active : chauffage verrouille, lecture et eau chaude possibles
+   [OK] z.remote
+   [OK] z.haveRoom&&z.room==19
+   [OK] s.k.setDay(23)==Write::Locked
+   [OK] s.k.setMode(AUTO)==Write::Locked
+   [OK] s.k.setWater(58)==Write::Queued
+   [OK] s.bo.wset==58&&s.bo.day==42
+8. Ordre refuse par la chaudiere : 3 essais puis abandon
+   [OK] s.k.stats().rejected==1
+   [OK] !s.k.pending()
+   [OK] s.k.state().daySet==21
+9. Ligne perturbee : 24 h simulees, 1 octet sur 200 corrompu, un reglage par heure
+   octets 1354191, corrompus 6892, blocs lus 118348, blocs rejetes 2413, reprises 0
+   [OK] good==24
+   [OK] q.badBcc>0
+   [OK] s.bo.illegal==0
+   [OK] sane
+10. Octets aleatoires (2 millions) : jamais de plantage ni d'ordre parasite
+   [OK] k.stats().writes==0
+
+RESULTAT : 47 verifications reussies, 0 echec(s)

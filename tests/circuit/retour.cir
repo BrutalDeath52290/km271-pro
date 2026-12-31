@@ -1,0 +1,12 @@
+* retour
+Vu v5 0 5.25
+D9 p1 v5 DS
+Rb p1 0 100
+.model DS D(IS=4u N=1.15 RS=0.25 CJO=110p BV=40)
+.op
+.control
+op
+let iback_ua=v(p1)/100*1e6
+print iback_ua
+.endc
+.end

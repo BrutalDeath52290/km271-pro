@@ -1,0 +1,41 @@
+1. Paquets BTHome
+   [OK] lire(a,sizeof a,m)&&m.temp&&fabsf(m.t-20.5f)<.01f&&m.batterie==100&&!m.bouton
+   [OK] lire(a,sizeof a,m)&&m.bouton&&fabsf(m.t+2.5f)<.01f
+   [OK] !lire(a,sizeof a,m)
+   [OK] !lire(a,sizeof a,m)
+   [OK] !lire(a,sizeof a,m)
+   [OK] !fou
+2. Regulation, loi d'eau mal reglee (-2 a +2 degres), 14 jours, nuit a 17
+   biais -2 sans             : ecart moyen 2.33, maxi 2.49 degre, 0 ordres (0/jour maxi)
+   biais -2 avec thermometre : ecart moyen 0.15, maxi 0.26 degre, 40 ordres (8/jour maxi)
+   [OK] som/n<.6f
+   [OK] hmax<=20
+   biais -1 sans             : ecart moyen 1.33, maxi 1.49 degre, 0 ordres (0/jour maxi)
+   biais -1 avec thermometre : ecart moyen 0.31, maxi 0.40 degre, 107 ordres (11/jour maxi)
+   [OK] som/n<.6f
+   [OK] hmax<=20
+   biais +0 sans             : ecart moyen 0.33, maxi 0.49 degre, 0 ordres (0/jour maxi)
+   biais +0 avec thermometre : ecart moyen 0.29, maxi 0.43 degre, 130 ordres (12/jour maxi)
+   [OK] som/n<.6f
+   [OK] hmax<=20
+   biais +1 sans             : ecart moyen 0.67, maxi 0.77 degre, 0 ordres (0/jour maxi)
+   biais +1 avec thermometre : ecart moyen 0.26, maxi 0.48 degre, 96 ordres (11/jour maxi)
+   [OK] som/n<.6f
+   [OK] hmax<=20
+   biais +2 sans             : ecart moyen 1.67, maxi 1.77 degre, 0 ordres (0/jour maxi)
+   biais +2 avec thermometre : ecart moyen 0.15, maxi 0.31 degre, 115 ordres (14/jour maxi)
+   [OK] som/n<.6f
+   [OK] hmax<=20
+3. Thermometre en panne : retour a la consigne demandee
+   [OK] c==23
+   [OK] r.calcule(60000,23,23,2)==0
+   [OK] r.calcule(1000+31*60000u,23,23,2)==20
+4. Jamais hors de 10-28
+   [OK] c==28
+   [OK] r.calcule(3,28,28,1)==10
+5. Compteur de temps qui repasse a zero (49 jours)
+   [OK] r.calcule(t,20,20,1)>20
+   [OK] r.valide(t+20000)
+   [OK] r.calcule(t+20000,23,23,1)==0
+
+RESULTAT : 24 reussies, 0 echec(s)

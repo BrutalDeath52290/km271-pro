@@ -1,0 +1,18 @@
+* alim
+.param ri=4 i0=0.09 i1=0.40
+Vb vb 0 DC 5
+Rb vb p1 {ri}
+D9 p1 v5 DS
+C5v v5 c1 45u
+Rc c1 0 5m
+* XIAO : regulateur a decoupage non modelise, on prend un regulateur lineaire (cas defavorable) 
+Iload v5 0 PULSE({i0} {i1} 2m 1u 1u 5m 20m)
+.ic v(v5)=4.6
+.model DS D(IS=4u N=1.15 RS=0.25 CJO=110p BV=40)
+.tran 5u 12m uic
+.control
+run
+meas tran repos find v(v5) at=1.9m
+meas tran vmin min v(v5) from=2m to=7m
+.endc
+.end

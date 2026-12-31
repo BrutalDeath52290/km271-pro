@@ -1,0 +1,9 @@
+Tension mini de l ESP32 (V), minimum admis 3,0. Colonnes : Ri = 1 2 3 4 5 ohms
+Wi-Fi pleine puissance, 1 ms  v0.2: 3.29  3.29  3.29  3.29  3.29 
+Wi-Fi pleine puissance, 1 ms  v0.3: 3.29  3.29  3.29  3.29  3.29 
+Wi-Fi pleine puissance, 12 ms v0.2: 3.29  3.29  3.13  2.74! 2.35!
+Wi-Fi pleine puissance, 12 ms v0.3: 3.29  3.29  3.19  2.81! 2.44!
+Wi-Fi puissance reduite, 12 ms v0.2: 3.29  3.29  3.29  3.29  3.06 
+Wi-Fi puissance reduite, 12 ms v0.3: 3.29  3.29  3.29  3.29  3.11 
+Wi-Fi puissance mini, 12 ms   v0.2: 3.30  3.30  3.30  3.30  3.30 
+Wi-Fi puissance mini, 12 ms   v0.3: 3.30  3.30  3.30  3.30  3.30 
