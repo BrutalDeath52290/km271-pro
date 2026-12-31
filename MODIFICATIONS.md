@@ -14,6 +14,6 @@ Les fichiers d'origine, non modifiés, sont dans `original-v2.1.4/`.
 | Port USB | USB-C, relié directement à l'ESP32-S3 (pas de CP2102N) |
 | Extensions | Connecteurs d'extension et Ethernet retirés |
 | Protections | SMAJ5.0A sur le 5 V de la chaudière, SRV05-4 sur l'USB |
-| Logiciel | Nouveau : Apple Maison (HomeSpan) et Home Assistant (MQTT) |
+| Logiciel | Nouveau : Apple HomeKit (HomeSpan) et Home Assistant (MQTT) |
 
 Fichiers modifiés ou créés : `kicad/`, `fabrication-jlcpcb/`, `logiciel/`, `tests/`.

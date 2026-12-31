@@ -1,6 +1,6 @@
 # KM271-PRO
 
-Carte Wi-Fi pour régulation **Buderus Logamatic 2107** : Apple Maison et Home Assistant, sans boîtier supplémentaire.
+Carte Wi-Fi pour régulation **Buderus Logamatic 2107** : Apple HomeKit et Home Assistant, sans boîtier supplémentaire.
 
 ![Aperçu de la carte](apercu-carte.png)
 
