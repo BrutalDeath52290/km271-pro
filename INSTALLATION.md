@@ -1,3 +1,5 @@
+**Français** | [Deutsch](INSTALLATION.de.md) | [English](INSTALLATION.en.md)
+
 # KM271-PRO v0.4 – Apple HomeKit et Home Assistant pour Buderus Logamatic 2107
 
 Logiciel 0.4
@@ -13,6 +15,8 @@ Logiciel : HomeSpan (licence MIT) + protocole vérifié sur ESP_Buderus_KM271 (d
 3. Cliquer Connect et choisir le port « USB JTAG/serial ».
    Si rien n'apparaît : garder BOOT appuyé, appuyer brièvement sur RESET, relâcher BOOT, recommencer.
 4. Adresse `0x0`, fichier `logiciel/chaudiere-km271.bin`, puis Program. Appuyer sur RESET à la fin.
+
+Si l'ordinateur signale une surtension USB au branchement : rebrancher, ou passer par un hub USB alimenté. Les condensateurs vides tirent un fort courant pendant un instant.
 
 ## 2. Wi-Fi et Apple HomeKit
 1. Sur l'iPhone, rejoindre le Wi-Fi « Chaudiere-Config », mot de passe `homespan`.
@@ -52,5 +56,5 @@ Commande `k` : tension actuelle et minimale. Dernier recours si elle redémarre 
 avec un chargeur de téléphone ; le câble doit rester loin des bornes 230 V.
 
 ## Protections (ajoutées en v0.4, comme sur la carte de Daniel)
-- D10 (SMAJ5.0A) : surtensions sur le 5 V venant de la chaudière.
+- D10 (SMAJ5.0A) : surtensions brèves sur le 5 V venant de la chaudière. Ne protège pas d'une surtension permanente.
 - U3 (SRV05-4) : électricité statique sur le port USB-C.
