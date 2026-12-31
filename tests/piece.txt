@@ -1,5 +1,8 @@
 1. Paquets BTHome
    [OK] lire(a,sizeof a,m)&&m.temp&&fabsf(m.t-20.5f)<.01f&&m.batterie==100&&!m.bouton
+   [OK] lire(a,sizeof a,m)&&m.temp&&fabsf(m.t-25.2f)<.01f&&m.batterie==100&&!m.bouton
+   [OK] lire(a,sizeof a,m)&&m.bouton&&!m.temp
+   [OK] !lire(a,sizeof a,m)
    [OK] lire(a,sizeof a,m)&&m.bouton&&fabsf(m.t+2.5f)<.01f
    [OK] !lire(a,sizeof a,m)
    [OK] !lire(a,sizeof a,m)
@@ -38,4 +41,4 @@
    [OK] r.valide(t+20000)
    [OK] r.calcule(t+20000,23,23,1)==0
 
-RESULTAT : 24 reussies, 0 echec(s)
+RESULTAT : 27 reussies, 0 echec(s)

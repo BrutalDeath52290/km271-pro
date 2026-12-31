@@ -34,7 +34,7 @@ Dans Apple HomeKit comme dans Home Assistant : Auto = programme de la chaudière
 (la chaudière n'est pas coupée). Le mot de passe MQTT est enregistré en clair dans la carte : utiliser un compte dédié.
 
 ## 3. Thermomètre du couloir
-Modèle prévu : Shelly BLU H&T (Bluetooth BTHome). Ne pas activer son chiffrement dans l'application Shelly.
+Modèles prévus : Shelly BLU H&T, avec ou sans écran (Display ZB), en Bluetooth BTHome. Ne pas activer son chiffrement dans l'application Shelly.
 Carte allumée et connectée au Wi-Fi, appuyer une fois sur le bouton du thermomètre : il est associé.
 Pour en changer : commande `t` dans le moniteur série, puis bouton du nouveau.
 **Essayer la portée avant de désactiver la télécommande murale** (la commande `k` affiche la température reçue).

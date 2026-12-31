@@ -31,7 +31,7 @@ In HomeKit und in Home Assistant gilt: Auto = Programm der Heizung, Heizen = dau
 **„Aus“ schaltet die Heizung nicht ab.**
 
 ## 4. Raumthermometer
-Vorgesehenes Modell: Shelly BLU H&T (Bluetooth BTHome). Die Verschlüsselung in der Shelly-App nicht aktivieren.
+Vorgesehene Modelle: Shelly BLU H&T, mit oder ohne Display (Display ZB), über Bluetooth BTHome. Die Verschlüsselung in der Shelly-App nicht aktivieren.
 Karte eingeschaltet und mit dem WLAN verbunden: einmal die Taste am Thermometer drücken, damit ist es gekoppelt.
 Zum Wechseln: Befehl `t` im seriellen Monitor, dann die Taste des neuen Thermometers drücken.
 **Reichweite testen, bevor das Raumgerät deaktiviert wird** (der Befehl `k` zeigt die empfangene Temperatur an).

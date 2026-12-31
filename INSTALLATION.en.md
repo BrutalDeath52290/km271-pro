@@ -31,7 +31,7 @@ In both HomeKit and Home Assistant: Auto = the boiler's own programme, Heat = pe
 **"Off" does not switch the boiler off.**
 
 ## 4. Room thermometer
-Intended model: Shelly BLU H&T (Bluetooth BTHome). Do not enable encryption in the Shelly app.
+Intended models: Shelly BLU H&T, with or without a screen (Display ZB), over Bluetooth BTHome. Do not enable encryption in the Shelly app.
 With the board on and connected to Wi-Fi, press the thermometer's button once: it is paired.
 To change it: command `t` in the serial monitor, then press the new thermometer's button.
 **Check the range before disabling the wall-mounted room unit** (command `k` shows the temperature received).
