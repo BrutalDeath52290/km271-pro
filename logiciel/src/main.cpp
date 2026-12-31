@@ -217,7 +217,7 @@ static String propre(const std::string&s){String r;for(char c:s){if(c=='<')r+="&
 static bool ouvert(){return millis()<15*60000u;}
 static void page(){
   auto s=lire();String h="<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content='width=device-width'><title>KM271-PRO</title><style>body{font:16px system-ui;max-width:30em;margin:2em auto;padding:0 1em}input{width:100%;padding:.6em;margin:.2em 0 1em;box-sizing:border-box}button{padding:.7em 1.4em}</style><h1>KM271-PRO</h1><p>Chaudière : ";
-  h+=s.link?"connectée":"absente";h+="<br>Home Assistant : ";h+=mqUri.empty()?"non réglé":mqOk?"connecté":"pas de réponse du serveur";h+="<br>Apple Maison : toujours actif</p>";
+  h+=s.link?"connectée":"absente";h+="<br>Home Assistant : ";h+=mqUri.empty()?"non réglé":mqOk?"connecté":"pas de réponse du serveur";h+="<br>Apple HomeKit : toujours actif</p>";
   if(ouvert()){h+="<form method=post action=/mqtt><label>Adresse du serveur MQTT<input name=uri placeholder='mqtt://192.168.1.10:1883' value=\""+propre(mqUri)+"\"></label><label>Utilisateur<input name=user autocomplete=off value=\""+propre(mqUser)+"\"></label><label>Mot de passe<input name=pass type=password autocomplete=new-password placeholder='inchangé si vide'></label><button>Enregistrer</button></form><p>Laisser l'adresse vide pour désactiver.</p>";}
   else h+="<p>Réglages verrouillés. Redémarrer la carte (bouton RESET) pour les modifier pendant 15 minutes.</p>";
   web.send(200,"text/html; charset=utf-8",h);
